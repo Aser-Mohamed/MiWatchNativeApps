@@ -7,3 +7,4 @@
 *.elf
 AGENTS.md
 /*.i64
+/mb10pro/wf_native_calculator/output

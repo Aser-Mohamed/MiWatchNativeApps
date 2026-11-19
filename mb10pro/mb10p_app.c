@@ -14,6 +14,7 @@
 #include "common/miwear/watchface.h"
 #include "common/lvgl/control.h"
 #include "ui/calc_page.h"
+#include "mb10p_app_asserts.h"
 
 #define LOG_TAG        "[module_app]"
 #define APP_TAG        "com.m0tral.calculator"

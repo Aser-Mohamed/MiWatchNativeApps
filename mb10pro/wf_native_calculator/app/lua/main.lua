@@ -5,13 +5,32 @@ local lvgl = require("lvgl")
 
 local LOGO_NAME   = "calc_logo_112.png"
 
--- Firmware -> app ELF. Add a row whenever a new firmware build is supported;
+-- Firmware pattern -> app ELF. First match wins; `x` matches any
+-- character, all other characters must be equal, the lengths must be
+-- the same. The last component is the build id, `xx` is the
+-- region/channel, so a new regional flavour of a known build needs no
+-- change. Add a row whenever a new firmware build is supported.
 local FW_TO_APP = {
-    ["3.101.043"] = "mb10p_app_3.101.043.elf",
-    ["3.121.043"] = "mb10p_app_3.101.043.elf",
-    ["3.201.016"] = "mb10p_app_3.201.016.elf",
-    ["3.221.016"] = "mb10p_app_3.201.016.elf",
+    { "3.1xx.043", "mb10p_app_3.101.043.elf" },
+    { "3.2xx.016", "mb10p_app_3.201.016.elf" },
+    { "3.2xx.026", "mb10p_app_3.201.026.elf" },
 }
+
+local function fw_match(pat, fw)
+    if not fw or #pat ~= #fw then return false end
+    for i = 1, #pat do
+        local p = pat:sub(i, i)
+        if p ~= "x" and p ~= fw:sub(i, i) then return false end
+    end
+    return true
+end
+
+local function app_for_fw(fw)
+    for _, row in ipairs(FW_TO_APP) do
+        if fw_match(row[1], fw) then return row[2] end
+    end
+    return nil
+end
 
 local function detect_fw_version()
     -- Probe the device once and cache the result on /tmp.
@@ -21,13 +40,14 @@ local function detect_fw_version()
     local raw = f:read("*l") or ""
     f:close()
     -- Pull just the leading dotted/digit/underscore token ("3.101.043"
-    -- or "3_101_043"); the trailing "release-keys" etc. is dropped so the
-    -- lookup table can use the canonical dotted form.
-    return (raw:match("^%s*([%d._]+)") or ""):gsub("%s+", "")
+    -- or "3_101_043"); the trailing "release-keys" etc. is dropped and
+    -- underscores are folded to dots so the patterns see the canonical
+    -- dotted form.
+    return (raw:match("^%s*([%d._]+)") or ""):gsub("%s+", ""):gsub("_", ".")
 end
 
 local fw     = detect_fw_version()
-local APP_NAME = FW_TO_APP[fw]
+local APP_NAME = app_for_fw(fw)
 local LOAD_ERROR = nil
 if not APP_NAME then
     LOAD_ERROR = "unsupported firmware: " .. tostring(fw)
