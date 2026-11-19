@@ -1,0 +1,12 @@
+# deploy.py to m0tral MiFitness mod
+# mb10pro native_calculator (Face.id 27947, faceId 567700016, genId 567)
+token: YOUR_ACCESS_TOKEN_HERE
+face_id: 27947
+gen_id: 567
+name: Calculator
+author: m0tral
+intro: Simple native app
+model:
+face: C:\Xiaomi\watchfaces\mb10pro\native_calculator\output\Calculator.face
+icon: C:\Xiaomi\watchfaces\mb10pro\native_calculator\output\preview.png
+compile: C:\Xiaomi\_Easyface\Compiler.exe -b C:\Xiaomi\watchfaces\mb10pro\native_calculator\module.fprj C:\Xiaomi\watchfaces\mb10pro\native_calculator\output Calculator.face 1340923058
