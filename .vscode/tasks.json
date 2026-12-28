@@ -157,6 +157,39 @@
             "problemMatcher": []
         },
         {
+            "label": "compile: mb10p calc page | 3.201.026",
+            "type": "process",
+            "command": "arm-none-eabi-gcc",
+            "args": [
+                "-mcpu=cortex-m33",
+                "-mthumb",
+                "-mfloat-abi=hard",
+                "-mfpu=fpv5-sp-d16",
+                "-ffreestanding",
+                "-fno-common",
+                "-fno-builtin",
+                "-nostdlib",
+                "-fno-jump-tables",
+                "-fno-stack-protector",
+                "-fno-unwind-tables",
+                "-fno-asynchronous-unwind-tables",
+                "-fdata-sections",
+                "-fno-function-sections",
+                "-Os",
+                "-I.",
+                "-Imb10pro",
+                "-DMB10P_FW_VERSION=3201026",
+                "-Wall",
+                "-Wextra",
+                "-Werror",
+                "-c",
+                "mb10pro/ui/calc_page.c",
+                "-o",
+                "calc_page.o"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "build: mb10p app | 3.101.043",
             "dependsOrder": "sequence",
             "dependsOn": [
@@ -180,7 +213,25 @@
                 "compile: mb10p calc page | 3.201.016",
                 "link: mb10p app | 3.201.016",
                 "verify: no eabi imports",
-                "deploy: mb10p app | 3.201.016"
+                "deploy: mb10p app | 3.201.016",
+                "deploy: mb10p app | 3.201.016 (workspace wf)"
+            ],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "build: mb10p app | 3.201.026",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "compile: mb10p app | 3.201.026",
+                "compile: mb10p calc page | 3.201.026",
+                "link: mb10p app | 3.201.026",
+                "verify: no eabi imports",
+                "deploy: mb10p app | 3.201.026",
+                "deploy: mb10p app | 3.201.026 (workspace wf)"
             ],
             "problemMatcher": [],
             "group": {
@@ -255,6 +306,39 @@
             "problemMatcher": []
         },
         {
+            "label": "compile: mb10p app | 3.201.026",
+            "type": "process",
+            "command": "arm-none-eabi-gcc",
+            "args": [
+                "-mcpu=cortex-m33",
+                "-mthumb",
+                "-mfloat-abi=hard",
+                "-mfpu=fpv5-sp-d16",
+                "-ffreestanding",
+                "-fno-common",
+                "-fno-builtin",
+                "-nostdlib",
+                "-fno-jump-tables",
+                "-fno-stack-protector",
+                "-fno-unwind-tables",
+                "-fno-asynchronous-unwind-tables",
+                "-fdata-sections",
+                "-fno-function-sections",
+                "-Os",
+                "-I.",
+                "-Imb10pro",
+                "-DMB10P_FW_VERSION=3201026",
+                "-Wall",
+                "-Wextra",
+                "-Werror",
+                "-c",
+                "mb10pro/mb10p_app.c",
+                "-o",
+                "mb10p_app.o"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "link: mb10p app | 3.101.043",
             "type": "process",
             "command": "arm-none-eabi-gcc",
@@ -293,6 +377,25 @@
             "problemMatcher": []
         },
         {
+            "label": "link: mb10p app | 3.201.026",
+            "type": "process",
+            "command": "arm-none-eabi-gcc",
+            "args": [
+                "-mcpu=cortex-m33",
+                "-mthumb",
+                "-mfloat-abi=hard",
+                "-mfpu=fpv5-sp-d16",
+                "-r",
+                "-T",
+                "mb10pro/mb10pro.ld",
+                "-o",
+                "mb10p_app_3.201.026.elf",
+                "mb10p_app.o",
+                "calc_page.o"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "deploy: mb10p app | 3.101.043",
             "type": "shell",
             "command": "Copy-Item",
@@ -314,6 +417,45 @@
                 "${workspaceFolder}/mb10p_app_3.201.016.elf",
                 "-Destination",
                 "C:\\Xiaomi\\watchfaces\\mb10pro\\native_calculator\\app\\lua",
+                "-Force"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "deploy: mb10p app | 3.201.026",
+            "type": "shell",
+            "command": "Copy-Item",
+            "args": [
+                "-Path",
+                "${workspaceFolder}/mb10p_app_3.201.026.elf",
+                "-Destination",
+                "C:\\Xiaomi\\watchfaces\\mb10pro\\native_calculator\\app\\lua",
+                "-Force"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "deploy: mb10p app | 3.201.016 (workspace wf)",
+            "type": "shell",
+            "command": "Copy-Item",
+            "args": [
+                "-Path",
+                "${workspaceFolder}/mb10p_app_3.201.016.elf",
+                "-Destination",
+                "${workspaceFolder}/mb10pro/wf_native_calculator/app/lua",
+                "-Force"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "deploy: mb10p app | 3.201.026 (workspace wf)",
+            "type": "shell",
+            "command": "Copy-Item",
+            "args": [
+                "-Path",
+                "${workspaceFolder}/mb10p_app_3.201.026.elf",
+                "-Destination",
+                "${workspaceFolder}/mb10pro/wf_native_calculator/app/lua",
                 "-Force"
             ],
             "problemMatcher": []

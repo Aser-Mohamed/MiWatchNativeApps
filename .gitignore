@@ -10,3 +10,4 @@ AGENTS.md
 /WatchS4/wf_native_calculator/output/
 /WatchS4/wf_native_calculator/app/lua/*.elf
 __pycache__/
+/mb10pro/wf_native_calculator/output
